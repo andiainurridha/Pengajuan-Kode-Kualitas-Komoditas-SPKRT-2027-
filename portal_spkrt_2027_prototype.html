@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Portal Pengajuan Kode Kualitas | SPKRT 2027</title>
+    <style>
+      :root {
+        --navy: #172b4d;
+        --blue: #2457a6;
+        --blue2: #eaf1fb;
+        --ink: #263445;
+        --muted: #718096;
+        --line: #e5eaf1;
+        --bg: #f5f7fb;
+        --green: #16845b;
+        --shadow: 0 8px 28px rgba(20, 39, 69, 0.07);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        font-family:
+          Inter,
+          Segoe UI,
+          Arial,
+          sans-serif;
+        color: var(--ink);
+        font-size: 14px;
+      }
+      .topbar {
+        height: 66px;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 5.5%;
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: var(--navy);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 13px;
+      }
+      .brand-title {
+        font-weight: 750;
+        color: #1d2e48;
+      }
+      .brand-sub {
+        font-size: 11px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: var(--muted);
+      }
+      .mode {
+        border: 1px solid #d9e4f3;
+        background: #f7faff;
+        color: var(--blue);
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 650;
+      }
+      main {
+        max-width: 1160px;
+        margin: 28px auto;
+        padding: 0 22px;
+      }
+      .crumb {
+        font-size: 12px;
+        color: #8290a2;
+        margin-bottom: 18px;
+      }
+      .pagehead {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .pagehead h1 {
+        font-size: 23px;
+        margin: 0 0 7px;
+        color: #1e2f49;
+      }
+      .pagehead p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .sync {
+        font-size: 12px;
+        color: var(--green);
+        background: #eaf7f1;
+        padding: 8px 11px;
+        border-radius: 20px;
+        white-space: nowrap;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        box-shadow: var(--shadow);
+        margin-bottom: 18px;
+        overflow: hidden;
+      }
+      .cardhead {
+        padding: 17px 20px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .cardhead h2 {
+        font-size: 15px;
+        margin: 0;
+        color: #263a59;
+      }
+      .hint {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .cardbody {
+        padding: 20px;
+      }
+      .filters {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .field label {
+        font-weight: 650;
+        color: #475569;
+        font-size: 12px;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        border: 1px solid #dce3ec;
+        border-radius: 8px;
+        padding: 11px 12px;
+        background: #fff;
+        color: #334155;
+        font: inherit;
+        outline: none;
+      }
+      .field input:focus,
+      .field select:focus,
+      .field textarea:focus {
+        border-color: #7aa1dc;
+        box-shadow: 0 0 0 3px #eaf1fb;
+      }
+      .field input::placeholder,
+      .field textarea::placeholder {
+        color: #a0aaba;
+      }
+      .searchrow {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .searchrow input {
+        flex: 1;
+      }
+      .btn {
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 16px;
+        font-weight: 650;
+        cursor: pointer;
+        font: inherit;
+      }
+      .btn-primary {
+        background: var(--navy);
+        color: white;
+      }
+      .btn-primary:hover {
+        background: #24416e;
+      }
+      .btn-light {
+        background: #f1f4f8;
+        color: #42536a;
+        border: 1px solid #e1e7ef;
+      }
+      .btn-outline {
+        background: white;
+        border: 1px solid #d9e1eb;
+        color: #42536a;
+      }
+      .tablewrap {
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        margin-top: 17px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 570px;
+      }
+      th {
+        background: #f8fafc;
+        color: #64748b;
+        font-size: 11px;
+        text-align: left;
+        letter-spacing: 0.02em;
+        padding: 12px 14px;
+        font-weight: 700;
+      }
+      td {
+        padding: 13px 14px;
+        border-top: 1px solid #edf0f4;
+        font-size: 13px;
+      }
+      tbody tr:hover {
+        background: #fafcff;
+      }
+      .code {
+        font-variant-numeric: tabular-nums;
+        color: #52637b;
+      }
+      .empty {
+        text-align: center;
+        color: #8592a3;
+        padding: 26px;
+      }
+      .sectionlabel {
+        font-size: 12px;
+        font-weight: 750;
+        color: #2457a6;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 15px;
+      }
+      .formgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px 18px;
+      }
+      .span2 {
+        grid-column: 1/-1;
+      }
+      .upload {
+        border: 1.5px dashed #cbd5e1;
+        border-radius: 9px;
+        padding: 18px;
+        text-align: center;
+        background: #fbfcfe;
+        color: #64748b;
+      }
+      .upload input {
+        max-width: 100%;
+        margin-top: 9px;
+      }
+      .preview {
+        max-width: 150px;
+        max-height: 110px;
+        display: block;
+        margin: 12px auto 0;
+        border-radius: 7px;
+      }
+      .formfoot {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 17px;
+        border-top: 1px solid var(--line);
+      }
+      .notice {
+        background: #f0f5fc;
+        border: 1px solid #dce8f8;
+        border-radius: 9px;
+        padding: 12px 14px;
+        color: #526783;
+        font-size: 12px;
+        line-height: 1.55;
+        margin-bottom: 17px;
+      }
+      .toast {
+        display: none;
+        margin: 0 0 16px;
+        padding: 12px 14px;
+        border-radius: 8px;
+        background: #eaf7f1;
+        color: #126846;
+        border: 1px solid #cdebdc;
+      }
+      .toast.show {
+        display: block;
+      }
+      .footer {
+        text-align: center;
+        color: #99a3b1;
+        font-size: 11px;
+        padding: 22px;
+      }
+      @media (max-width: 760px) {
+        .topbar {
+          padding: 0 16px;
+        }
+        .brand-sub {
+          display: none;
+        }
+        .right .mode {
+          display: none;
+        }
+        main {
+          margin: 20px auto;
+          padding: 0 14px;
+        }
+        .pagehead {
+          flex-direction: column;
+        }
+        .filters {
+          grid-template-columns: 1fr;
+        }
+        .formgrid {
+          grid-template-columns: 1fr;
+        }
+        .span2 {
+          grid-column: auto;
+        }
+        .cardbody {
+          padding: 16px;
+        }
+        .cardhead {
+          padding: 15px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">SPKRT</div>
+        <div>
+          <div class="brand-title">Portal Pengajuan Kode Kualitas</div>
+          <div class="brand-sub">
+            Survei Pola Konsumsi Rumah Tangga Tahun 2027
+          </div>
+        </div>
+      </div>
+      <div class="right">
+        <span>◐</span><span>♧</span><span class="mode">Mode Pengusul</span
+        ><strong>Pengusul</strong>
+      </div>
+    </header>
+    <main>
+      <div class="crumb">
+        Beranda&nbsp; / &nbsp;Master&nbsp; / &nbsp;Usulan Kualitas Baru
+      </div>
+      <div class="pagehead">
+        <div>
+          <h1>Pengajuan Kode Kualitas Komoditas</h1>
+          <p>
+            Pilih komoditas melalui filter, ajukan kualitas baru jika
+            diperlukan, lalu lihat daftar kualitas yang sudah tersedia.
+          </p>
+        </div>
+        <div class="sync">● Prototype — data contoh</div>
+      </div>
+      <div id="toast" class="toast" role="status"></div>
+      <section class="card">
+        <div class="cardhead">
+          <h2>Filter Komoditas</h2>
+          <span class="hint">Pilih hierarki komoditas terlebih dahulu</span>
+        </div>
+        <div class="cardbody">
+          <div class="filters">
+            <div class="field">
+              <label for="kelompok">Kelompok</label
+              ><select id="kelompok">
+                <option value="">Pilih kelompok</option>
+                <option>Makanan, Minuman, dan Tembakau</option>
+                <option>Pakaian dan Alas Kaki</option>
+                <option>
+                  Perumahan, Air, Listrik, dan Bahan Bakar Rumah Tangga
+                </option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sub">Subkelompok</label
+              ><select id="sub" disabled>
+                <option value="">Pilih subkelompok</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kelas">Kelas</label
+              ><select id="kelas" disabled>
+                <option value="">Pilih kelas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="komoditas">Komoditas</label
+              ><select id="komoditas" disabled>
+                <option value="">Pilih komoditas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="cari">Nama Kualitas</label
+              ><input
+                id="cari"
+                type="search"
+                placeholder="⌕  Cari atau tulis nama kualitas..."
+              />
+            </div>
+            <div class="field" style="justify-content: end">
+              <label>&nbsp;</label
+              ><button class="btn btn-light" id="reset">Reset Filter</button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="cardhead">
+          <h2>Form Pengajuan Kualitas Baru</h2>
+          <span class="hint">Kolom bertanda * wajib diisi</span>
+        </div>
+        <div class="cardbody">
+          <div class="notice">
+            <strong>Kualitas tidak ditemukan?</strong><br />Pastikan kelompok,
+            subkelompok, kelas, dan komoditas sudah dipilih pada bagian Filter
+            Komoditas di atas. Periksa daftar kualitas di bawah formulir. Jika
+            belum tersedia, silakan ajukan kualitas baru.
+          </div>
+          <div class="sectionlabel">Informasi usulan</div>
+          <form id="proposalForm">
+            <div class="formgrid">
+              <div class="field">
+                <label for="usulan">Usulan Kualitas *</label
+                ><input
+                  id="usulan"
+                  required
+                  placeholder="Contoh: BERAS KEPALA PREMIUM"
+                />
+              </div>
+              <div class="field">
+                <label for="pengusul">Nama Pengusul *</label
+                ><input
+                  id="pengusul"
+                  required
+                  placeholder="Masukkan nama lengkap"
+                />
+              </div>
+              <div class="field">
+                <label for="satuan">Satuan Standar *</label
+                ><select id="satuan" required>
+                  <option value="">Pilih satuan standar</option>
+                  <option>ML (MILILITER)</option>
+                  <option>GRAM (G)</option>
+                  <option>KILOGRAM (KG)</option>
+                  <option>LITER (L)</option>
+                  <option>BOTOL</option>
+                  <option>KALENG</option>
+                  <option>SACHET</option>
+                  <option>BUNGKUS</option>
+                  <option>KOTAK / CUP</option>
+                  <option>Lainnya</option>
+                </select>
+              </div>
+              <div class="field" id="otherUnitWrap" style="display: none">
+                <label for="otherUnit">Satuan lainnya *</label
+                ><input id="otherUnit" placeholder="Tuliskan satuan" />
+              </div>
+              <div class="field span2">
+                <label>Gambar Kualitas *</label>
+                <div class="upload">
+                  Unggah gambar yang memperlihatkan kualitas komoditas<br /><input
+                    type="file"
+                    id="gambar"
+                    accept="image/*"
+                    required
+                  /><img id="preview" class="preview" hidden />
+                </div>
+              </div>
+              <div class="field span2">
+                <label for="catatan">Keterangan (opsional)</label
+                ><textarea
+                  id="catatan"
+                  rows="3"
+                  placeholder="Tambahkan informasi pendukung jika diperlukan"
+                ></textarea>
+              </div>
+            </div>
+            <div class="formfoot">
+              <button type="reset" class="btn btn-outline">Batal</button
+              ><button type="submit" class="btn btn-primary">
+                Usulkan&nbsp; →
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section class="card">
+        <div class="cardhead">
+          <h2>Daftar Kualitas Komoditas</h2>
+          <span class="hint" id="activeCommodity"
+            >Belum ada komoditas dipilih</span
+          >
+        </div>
+        <div class="cardbody">
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 23%">Kode Kualitas</th>
+                  <th style="width: 26%">Nama Komoditas</th>
+                  <th>Nama Kualitas</th>
+                </tr>
+              </thead>
+              <tbody id="qualityRows">
+                <tr>
+                  <td colspan="3" class="empty">
+                    Pilih komoditas untuk menampilkan daftar kualitas.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="hint" style="margin-top: 10px">
+            Data pada tampilan ini merupakan contoh untuk pratinjau desain.
+            Master data asli akan dihubungkan kemudian.
+          </div>
+        </div>
+      </section>
+
+      <div class="footer">
+        Portal Pengajuan Kode Kualitas Komoditas · SPKRT 2027
+      </div>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const demo = [
+        { code: "0111001001", commodity: "BERAS", quality: "BERAS" },
+        { code: "0111001002", commodity: "BERAS", quality: "BERAS KEPALA" },
+        { code: "0111001003", commodity: "BERAS", quality: "BERAS PREMIUM" },
+        { code: "0111001004", commodity: "BERAS", quality: "BERAS MEDIUM" },
+        { code: "0111001005", commodity: "BERAS", quality: "BERAS PATAH" },
+        { code: "0111001006", commodity: "BERAS", quality: "BERAS ORGANIK" },
+      ];
+      function fill(sel, placeholder, items) {
+        sel.innerHTML =
+          `<option value="">${placeholder}</option>` +
+          items.map((x) => `<option>${x}</option>`).join("");
+        sel.disabled = false;
+      }
+      $("kelompok").addEventListener("change", () => {
+        fill($("sub"), "Pilih subkelompok", ["Makanan"]);
+        $("kelas").disabled = true;
+        $("komoditas").disabled = true;
+      });
+      $("sub").addEventListener("change", () => {
+        fill($("kelas"), "Pilih kelas", ["Beras-berasan"]);
+        $("komoditas").disabled = true;
+      });
+      $("kelas").addEventListener("change", () =>
+        fill($("komoditas"), "Pilih komoditas", ["BERAS", "JAGUNG", "GANDUM"]),
+      );
+      function render() {
+        const selected = $("komoditas").value;
+        const q = $("cari").value.toLowerCase();
+        $("activeCommodity").textContent = selected
+          ? "Komoditas aktif: " + selected
+          : "Belum ada komoditas dipilih";
+        let rows =
+          selected === "BERAS"
+            ? demo.filter((x) => x.quality.toLowerCase().includes(q))
+            : [];
+        $("qualityRows").innerHTML = rows.length
+          ? rows
+              .map(
+                (x) =>
+                  `<tr><td class="code">${x.code}</td><td>${x.commodity}</td><td>${x.quality}</td></tr>`,
+              )
+              .join("")
+          : `<tr><td colspan="3" class="empty">${selected ? "Kualitas tidak ditemukan. Silakan usulkan kualitas baru." : "Pilih komoditas untuk menampilkan daftar kualitas."}</td></tr>`;
+      }
+      $("komoditas").addEventListener("change", render);
+      $("cari").addEventListener("input", render);
+      $("reset").addEventListener("click", () => {
+        ["kelompok", "sub", "kelas", "komoditas"].forEach((id, i) => {
+          const el = $(id);
+          el.innerHTML = `<option value="">${["Pilih kelompok", "Pilih subkelompok", "Pilih kelas", "Pilih komoditas"][i]}</option>`;
+          el.disabled = i > 0;
+        });
+        $("cari").value = "";
+        render();
+      });
+      $("satuan").addEventListener("change", () => {
+        $("otherUnitWrap").style.display =
+          $("satuan").value === "Lainnya" ? "flex" : "none";
+        $("otherUnit").required = $("satuan").value === "Lainnya";
+      });
+      $("gambar").addEventListener("change", (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        const img = $("preview");
+        img.src = URL.createObjectURL(f);
+        img.hidden = false;
+      });
+      $("proposalForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!$("komoditas").value) {
+          show("Silakan pilih komoditas terlebih dahulu.", "warn");
+          return;
+        }
+        show(
+          "Contoh pengajuan berhasil divalidasi di prototype. Pengiriman ke Google Spreadsheet akan dibuat pada tahap integrasi.",
+        );
+      });
+      $("proposalForm").addEventListener("reset", () => {
+        setTimeout(() => {
+          $("preview").hidden = true;
+          $("otherUnitWrap").style.display = "none";
+        }, 0);
+      });
+      function show(msg, type) {
+        const t = $("toast");
+        t.textContent = msg;
+        t.style.background = type === "warn" ? "#fff7e8" : "#eaf7f1";
+        t.style.color = type === "warn" ? "#8a5b12" : "#126846";
+        t.classList.add("show");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    </script>
+  </body>
+</html>
