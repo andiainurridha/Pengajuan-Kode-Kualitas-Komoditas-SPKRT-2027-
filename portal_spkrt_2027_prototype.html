@@ -6,14 +6,14 @@
     <title>Portal Pengajuan Kode Kualitas | SPKRT 2027</title>
     <style>
       :root {
-        --navy: #172b4d;
-        --blue: #2457a6;
-        --blue2: #eaf1fb;
-        --ink: #263445;
-        --muted: #718096;
-        --line: #e5eaf1;
-        --bg: #f5f7fb;
-        --green: #16845b;
+        --navy: #704522;
+        --blue: #9b642f;
+        --blue2: #f7ead6;
+        --ink: #49351f;
+        --muted: #8b7967;
+        --line: #eadbc8;
+        --bg: #fbf5eb;
+        --green: #6d8656;
         --shadow: 0 8px 28px rgba(20, 39, 69, 0.07);
       }
       * {
@@ -58,9 +58,17 @@
         font-weight: 800;
         font-size: 13px;
       }
+      .brand-logo {
+        width: 52px;
+        height: 52px;
+        object-fit: contain;
+        border-radius: 13px;
+        flex: 0 0 auto;
+      }
       .brand-title {
-        font-weight: 750;
-        color: #1d2e48;
+        font-weight: 850;
+        letter-spacing: 0.025em;
+        color: #704522;
       }
       .brand-sub {
         font-size: 11px;
@@ -74,8 +82,8 @@
         color: var(--muted);
       }
       .mode {
-        border: 1px solid #d9e4f3;
-        background: #f7faff;
+        border: 1px solid #e7d4bb;
+        background: #fffaf2;
         color: var(--blue);
         padding: 8px 12px;
         border-radius: 8px;
@@ -111,7 +119,7 @@
       .sync {
         font-size: 12px;
         color: var(--green);
-        background: #eaf7f1;
+        background: #edf3e7;
         padding: 8px 11px;
         border-radius: 20px;
         white-space: nowrap;
@@ -163,7 +171,7 @@
       .field select,
       .field textarea {
         width: 100%;
-        border: 1px solid #dce3ec;
+        border: 1px solid #e5d6c3;
         border-radius: 8px;
         padding: 11px 12px;
         background: #fff;
@@ -174,8 +182,8 @@
       .field input:focus,
       .field select:focus,
       .field textarea:focus {
-        border-color: #7aa1dc;
-        box-shadow: 0 0 0 3px #eaf1fb;
+        border-color: #c18a4b;
+        box-shadow: 0 0 0 3px #f7ead6;
       }
       .field input::placeholder,
       .field textarea::placeholder {
@@ -205,9 +213,9 @@
         background: #24416e;
       }
       .btn-light {
-        background: #f1f4f8;
+        background: #f7efe4;
         color: #42536a;
-        border: 1px solid #e1e7ef;
+        border: 1px solid #e8d9c7;
       }
       .btn-outline {
         background: white;
@@ -226,7 +234,7 @@
         min-width: 570px;
       }
       th {
-        background: #f8fafc;
+        background: #f8f0e5;
         color: #64748b;
         font-size: 11px;
         text-align: left;
@@ -236,11 +244,11 @@
       }
       td {
         padding: 13px 14px;
-        border-top: 1px solid #edf0f4;
+        border-top: 1px solid #efe5d8;
         font-size: 13px;
       }
       tbody tr:hover {
-        background: #fafcff;
+        background: #fffaf3;
       }
       .code {
         font-variant-numeric: tabular-nums;
@@ -254,7 +262,7 @@
       .sectionlabel {
         font-size: 12px;
         font-weight: 750;
-        color: #2457a6;
+        color: #9b642f;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         margin-bottom: 15px;
@@ -268,11 +276,11 @@
         grid-column: 1/-1;
       }
       .upload {
-        border: 1.5px dashed #cbd5e1;
+        border: 1.5px dashed #d9c4a8;
         border-radius: 9px;
         padding: 18px;
         text-align: center;
-        background: #fbfcfe;
+        background: #fffaf3;
         color: #64748b;
       }
       .upload input {
@@ -295,11 +303,11 @@
         border-top: 1px solid var(--line);
       }
       .notice {
-        background: #f0f5fc;
-        border: 1px solid #dce8f8;
+        background: #f8efe2;
+        border: 1px solid #ead8bd;
         border-radius: 9px;
         padding: 12px 14px;
-        color: #526783;
+        color: #79634b;
         font-size: 12px;
         line-height: 1.55;
         margin-bottom: 17px;
@@ -309,18 +317,107 @@
         margin: 0 0 16px;
         padding: 12px 14px;
         border-radius: 8px;
-        background: #eaf7f1;
-        color: #126846;
+        background: #edf3e7;
+        color: #526a3d;
         border: 1px solid #cdebdc;
       }
       .toast.show {
         display: block;
       }
-      .footer {
+
+      .mascot-footer {
+        position: relative;
+        overflow: hidden;
+        min-height: 88px;
+        margin-top: 24px;
+        padding: 5px 0 0;
+        background: linear-gradient(180deg, #fbf5eb 0%, #f2e2ca 100%);
+        border-top: 1px solid #eadbc8;
+      }
+      .mascot-track {
+        position: relative;
+        height: 62px;
+        overflow: hidden;
+      }
+      .mascot-runner {
+        position: absolute;
+        width: 82px;
+        height: 56px;
+        left: 0;
+        bottom: 0;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        animation: mascot-pingpong 16s ease-in-out infinite;
+        will-change: left, transform;
+      }
+      .mascot-runner img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        animation: mascot-bob 0.9s ease-in-out infinite;
+        transform-origin: center bottom;
+      }
+      @keyframes mascot-pingpong {
+        0% {
+          left: 0;
+          transform: scaleX(1);
+        }
+        48% {
+          left: calc(100% - 82px);
+          transform: scaleX(1);
+        }
+        50% {
+          left: calc(100% - 82px);
+          transform: scaleX(-1);
+        }
+        98% {
+          left: 0;
+          transform: scaleX(-1);
+        }
+        100% {
+          left: 0;
+          transform: scaleX(1);
+        }
+      }
+      @keyframes mascot-bob {
+        0%,
+        100% {
+          translate: 0 0;
+        }
+        50% {
+          translate: 0 -3px;
+        }
+      }
+      .footer-caption {
         text-align: center;
-        color: #99a3b1;
+        color: #79502e;
         font-size: 11px;
-        padding: 22px;
+        font-weight: 650;
+        padding: 2px 12px 10px;
+      }
+      @media (max-width: 760px) {
+        .mascot-track {
+          height: 54px;
+        }
+        .mascot-runner {
+          width: 68px;
+          height: 48px;
+        }
+        .mascot-footer {
+          min-height: 78px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .mascot-runner,
+        .mascot-runner img {
+          animation: none;
+        }
+        .mascot-runner {
+          left: calc(50% - 41px);
+          transform: none;
+        }
       }
       @media (max-width: 760px) {
         .topbar {
@@ -360,11 +457,16 @@
   <body>
     <header class="topbar">
       <div class="brand">
-        <div class="logo">SPKRT</div>
+        <img
+          class="brand-logo"
+          src="assets/logo-singkong-keju.png"
+          alt="Logo SINGKONG KEJU"
+        />
         <div>
-          <div class="brand-title">Portal Pengajuan Kode Kualitas</div>
+          <div class="brand-title">SINGKONG KEJU</div>
           <div class="brand-sub">
-            Survei Pola Konsumsi Rumah Tangga Tahun 2027
+            Portal Registrasi dan Katalog Kualitas Komoditas · SPKRT 2027 ·
+            Badan Pusat Statistik Kota Pontianak
           </div>
         </div>
       </div>
@@ -385,7 +487,6 @@
             diperlukan, lalu lihat daftar kualitas yang sudah tersedia.
           </p>
         </div>
-        <div class="sync">● Prototype — data contoh</div>
       </div>
       <div id="toast" class="toast" role="status"></div>
       <section class="card">
@@ -551,11 +652,21 @@
           </div>
         </div>
       </section>
-
-      <div class="footer">
-        Portal Pengajuan Kode Kualitas Komoditas · SPKRT 2027
-      </div>
     </main>
+    <section class="mascot-footer" aria-label="Maskot Singkong Keju bergerak">
+      <div class="mascot-track">
+        <div class="mascot-runner">
+          <img
+            src="assets/maskot-dorong-keju.gif"
+            alt="Maskot singkong mendorong keju"
+          />
+        </div>
+      </div>
+      <div class="footer-caption">
+        SINGKONG KEJU · Portal Registrasi dan Katalog Kualitas Komoditas · SPKRT
+        2027 · Badan Pusat Statistik Kota Pontianak
+      </div>
+    </section>
     <script>
       const $ = (id) => document.getElementById(id);
       const demo = [
@@ -645,8 +756,8 @@
       function show(msg, type) {
         const t = $("toast");
         t.textContent = msg;
-        t.style.background = type === "warn" ? "#fff7e8" : "#eaf7f1";
-        t.style.color = type === "warn" ? "#8a5b12" : "#126846";
+        t.style.background = type === "warn" ? "#fff7e8" : "#edf3e7";
+        t.style.color = type === "warn" ? "#8a5b12" : "#526a3d";
         t.classList.add("show");
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
